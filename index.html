@@ -91,7 +91,7 @@ const SEDGES=[{"from":"JOHN_1_1","to":"GENESIS_1_1","label":"beginning"},{"from"
 let db=null,idx=null,docs=[],edges=[],notes={},ready=false;
 const STOP=new Set(["the","and","of","to","a","in","is","that","for","it","with","as","be","on","by","an","or","at","from"]);
 function tok(t,ks){return t.toLowerCase().replace(/[^\w\s']/g," ").split(/\s+/).filter(x=>x.length>1&&(ks||!STOP.has(x)))}
-function esc(s){return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DBN,DBV);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"key"})};r.onsuccess=e=>{db=e.target.result;res(db)};r.onerror=e=>rej(e.target.error)})}
 function idbGet(k){return new Promise((res,rej)=>{const t=db.transaction(STORE,"readonly"),s=t.objectStore(STORE),q=s.get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 function idbPut(rec){return new Promise((res,rej)=>{const t=db.transaction(STORE,"readwrite"),s=t.objectStore(STORE),q=s.put(rec);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}
