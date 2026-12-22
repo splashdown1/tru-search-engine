@@ -1,8 +1,8 @@
 {
   "v": "2.0.0",
-  "as_of": "2026-12-21T03:24:42Z",
+  "as_of": "2026-12-22T05:00:14Z",
   "role": "integrity marker only \u2014 does not feed the index",
-  "index_sha256": "6a0a5cd76abd0d212993e743b79006ebf46054d5b9a1221bd35f7665e27a015a",
+  "index_sha256": "75b15425911851d931aa3f1f1c28783ec21ce111448aafbc7cf840a6a625f277",
   "seed_sha256": "a71e0262269144cec208ef60fa8ca09e4f52aca145478d5f41f19859208d3977",
   "packs_sha256": {
     "tru-network-pack.json": "8291d92aac58d267e320b37d1afa7c866d152c33c19e941928091d827dd38f27",
