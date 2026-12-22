@@ -4,6 +4,12 @@
 
 Local **knowledge index** for the TRU offline network. It indexes what you load into it. It does not replace the domain lanes.
 
+## Purpose
+
+This project is undertaken in the hope of honoring Christ and God.  
+Its aim is useful, truthful, independent tools that people can run for themselves — offline, private, and free of centralized control.  
+That intention is part of the foundation. See also [PURPOSE.md](https://github.com/splashdown1/tru-overview/blob/main/PURPOSE.md) in the overview repo.
+
 ## What this is
 
 - A single-file BM25 search UI over a **local** document set
