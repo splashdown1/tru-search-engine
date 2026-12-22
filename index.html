@@ -96,7 +96,7 @@ function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DBN,DBV)
 function idbGet(k){return new Promise((res,rej)=>{const t=db.transaction(STORE,"readonly"),s=t.objectStore(STORE),q=s.get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 function idbPut(rec){return new Promise((res,rej)=>{const t=db.transaction(STORE,"readwrite"),s=t.objectStore(STORE),q=s.put(rec);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}
 function build(ds){
-const index={},dl={},meta={},tot=0;
+const index={},dl={},meta={};let tot=0;
 ds.forEach(d=>{
 const rt=tok(d.reference||"",1),tt=(d.tags||[]).map(x=>x.toLowerCase()),bt=tok(d.text||"",0);
 const all=[...rt,...rt,...tt,...bt];dl[d.id]=all.length||1;tot+=all.length;meta[d.id]=bt;
